@@ -21,19 +21,28 @@ The study is based on the work of Kohler and Langer (2020), which investigates h
 
 ## Main Theoretical Result
 
-Under the assumptions of the hierarchical composition model studied by Kohler and Langer, the expected integrated squared error of the truncated least-squares neural network estimator can be bounded, up to logarithmic factors, by
+Under the assumptions of the hierarchical composition model studied by Kohler and Langer, the expected integrated squared error of the truncated least-squares neural network estimator can be bounded as follows:
 
-\[
-\max_{(p,K)\in P} n^{-\frac{2p}{2p+K}}.
-\]
+$$
+\mathbb{E}\left[
+\int |m_n(x)-m(x)|^2\,P_X(dx)
+\right]
+\leq
+C(\log n)^6
+\max_{(p,K)\in P}
+n^{-\frac{2p}{2p+K}}
+$$
+
+for a suitable constant $C$ and sufficiently large sample size $n$.
 
 Here:
 
-- \(n\) is the sample size.
-- \(p\) represents the smoothness of the component functions.
-- \(K\) represents the effective input dimension of the component functions.
+- $n$ is the sample size.
+- $p$ represents the smoothness of the component functions.
+- $K$ represents the effective input dimension of the component functions.
+- $d$ denotes the ambient input dimension.
 
-The key insight is that the convergence rate depends on the component dimension \(K\), rather than directly on the ambient input dimension \(d\). When \(K\) is much smaller than \(d\), this structure can help mitigate the curse of dimensionality.
+The key insight is that the convergence rate depends on the component dimension $K$, rather than directly on the ambient input dimension $d$. When $K$ is much smaller than $d$, this structure can help mitigate the curse of dimensionality.
 
 An important aspect of the result is that these convergence guarantees are obtained using fully connected ReLU networks, without requiring an explicit sparsity constraint.
 
@@ -41,7 +50,6 @@ An important aspect of the result is that these convergence guarantees are obtai
 ## Reference
 
 Kohler, M. and Langer, S. (2020). *On the Rate of Convergence of Fully Connected Deep Neural Network Regression Estimates.*
-
 
 ## Academic Details
 
